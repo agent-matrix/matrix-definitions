@@ -7,6 +7,11 @@ from fnmatch import fnmatch
 import yaml
 from jsonschema import Draft202012Validator
 
+if __package__:
+    from .solution_manifest import SCHEMA as SOLUTION_SCHEMA, load_solution
+else:
+    from solution_manifest import SCHEMA as SOLUTION_SCHEMA, load_solution
+
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMAS = ROOT / "schemas"
 REGISTRY = SCHEMAS / "schema-registry.yaml"
@@ -106,6 +111,9 @@ def main() -> int:
             errors.append(f"{rel(path)}: schema {sname} is missing")
             continue
         try:
+            if sname == SOLUTION_SCHEMA:
+                load_solution(path)
+                continue
             data = normalize_keys(load_yaml_or_json(path))
             Draft202012Validator(schema).validate(data)
         except Exception as exc:
