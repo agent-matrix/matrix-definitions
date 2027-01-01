@@ -79,6 +79,16 @@ def test_support_fixture():
         lambda d: d.update(allowed_files=["src/a.py", "src/A.py"]),
         lambda d: d.update(allowed_files=["src/**"]),
         lambda d: d.update(grant=True),
+        # "$" alone also matches before a final newline in Python.
+        lambda d: d.update(allowed_files=["src/support.py", "src/support.py\n"]),
+        lambda d: d.update(solution_id="support-assistant\n"),
+        lambda d: d.update(rollback_owner="support-owner\n"),
+        lambda d: d["data_boundary"].update(tenant_id="tenant-example\n"),
+        lambda d: d["tools"][0].update(version="1.0.0\n"),
+        lambda d: (
+            d["tools"][0].update(required_scopes=["policy.read\n"]),
+            d.update(required_scopes=["policy.read\n", "tickets.read"]),
+        ),
     ],
 )
 def test_invalid_even_as_unsigned_candidate(change):
