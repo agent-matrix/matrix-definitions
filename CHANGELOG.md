@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added an offline, versioned solution manifest for reviewed read-only tools,
+  acceptance cases and explicit export boundaries.
+
 ## 2026.06.0 - 2026-06-12
 
 ### Added
