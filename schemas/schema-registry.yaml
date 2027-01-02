@@ -11,6 +11,10 @@ exclude:
 - '**/*.txt'
 - '**/*.jsonl'
 mappings:
+- glob: solutions/*.solution-v1.json
+  schema: solution-manifest-v1.schema.json
+- glob: examples/schemas/valid/solution-manifest-v1.json
+  schema: solution-manifest-v1.schema.json
 - glob: schemas/*.schema.json
   schema: json-schema-meta
 - glob: schemas/schema-registry.yaml
